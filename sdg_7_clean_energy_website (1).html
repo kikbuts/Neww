@@ -1,0 +1,968 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Powering Tomorrow | UN SDG 7</title>
+  <style>
+    :root {
+      --bg: #08131f;
+      --panel: #0f1f31;
+      --panel-2: #132a42;
+      --card: rgba(16, 38, 60, 0.88);
+      --text: #ecf4ff;
+      --muted: #b9c9da;
+      --line: rgba(255,255,255,0.1);
+      --accent: #f2c94c;
+      --accent-2: #49dcb1;
+      --danger: #ff8f70;
+      --shadow: 0 18px 45px rgba(0,0,0,0.3);
+      --max: 1180px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: Inter, Arial, Helvetica, sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(circle at top left, rgba(73,220,177,0.12), transparent 28%),
+        radial-gradient(circle at top right, rgba(242,201,76,0.12), transparent 24%),
+        linear-gradient(180deg, #07111c 0%, #091827 38%, #07111c 100%);
+      line-height: 1.6;
+    }
+
+    img { max-width: 100%; display: block; }
+    a { color: inherit; }
+
+    .container {
+      width: min(var(--max), calc(100% - 2rem));
+      margin: 0 auto;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      backdrop-filter: blur(14px);
+      background: rgba(8, 19, 31, 0.85);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      min-height: 74px;
+    }
+
+    .brand {
+      display: flex;
+      gap: 0.85rem;
+      align-items: center;
+      text-decoration: none;
+    }
+
+    .brand-badge {
+      width: 44px;
+      height: 44px;
+      border-radius: 14px;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(135deg, var(--accent), #ffe289);
+      color: #122033;
+      font-weight: 800;
+      box-shadow: var(--shadow);
+    }
+
+    .brand-copy strong {
+      display: block;
+      font-size: 1rem;
+    }
+
+    .brand-copy span {
+      display: block;
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.9rem;
+      justify-content: flex-end;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--muted);
+      font-size: 0.95rem;
+      transition: 0.2s ease;
+      padding: 0.25rem 0.1rem;
+    }
+
+    .nav-links a:hover,
+    .nav-links a:focus { color: var(--text); }
+
+    .hero {
+      padding: 5.5rem 0 4rem;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 2rem;
+      align-items: center;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.4rem 0.8rem;
+      border-radius: 999px;
+      background: rgba(73,220,177,0.12);
+      color: #9ef5dd;
+      font-size: 0.86rem;
+      border: 1px solid rgba(73,220,177,0.22);
+      letter-spacing: 0.01em;
+    }
+
+    h1, h2, h3 { line-height: 1.14; margin: 0 0 1rem; }
+    h1 { font-size: clamp(2.3rem, 5vw, 4.5rem); }
+    h2 { font-size: clamp(1.7rem, 3vw, 2.7rem); }
+    h3 { font-size: 1.15rem; }
+    p { margin: 0 0 1rem; color: var(--muted); }
+
+    .hero p.lead {
+      font-size: 1.08rem;
+      max-width: 66ch;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.9rem;
+      margin-top: 1.5rem;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      padding: 0.9rem 1.15rem;
+      border-radius: 14px;
+      text-decoration: none;
+      border: 1px solid transparent;
+      transition: 0.2s ease;
+      font-weight: 600;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent), #ffe48d);
+      color: #102134;
+      box-shadow: var(--shadow);
+    }
+
+    .btn-secondary {
+      border-color: var(--line);
+      color: var(--text);
+      background: rgba(255,255,255,0.04);
+    }
+
+    .hero-card,
+    .card,
+    .stat,
+    .video-card,
+    .ref-card,
+    .about-card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      box-shadow: var(--shadow);
+    }
+
+    .hero-card {
+      padding: 1.3rem;
+      overflow: hidden;
+    }
+
+    .hero-card img {
+      border-radius: 18px;
+      height: 100%;
+      object-fit: cover;
+      min-height: 420px;
+    }
+
+    section {
+      padding: 2.6rem 0;
+    }
+
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      gap: 1rem;
+      align-items: end;
+      margin-bottom: 1.3rem;
+    }
+
+    .section-head p {
+      max-width: 62ch;
+      margin: 0;
+    }
+
+    .stats-grid,
+    .targets-grid,
+    .energy-grid,
+    .impact-grid,
+    .actions-grid,
+    .about-grid,
+    .gallery-grid,
+    .video-grid,
+    .references-grid {
+      display: grid;
+      gap: 1rem;
+    }
+
+    .stats-grid { grid-template-columns: repeat(4, 1fr); }
+    .targets-grid { grid-template-columns: repeat(5, 1fr); }
+    .energy-grid { grid-template-columns: repeat(2, 1fr); }
+    .impact-grid,
+    .actions-grid,
+    .references-grid { grid-template-columns: repeat(3, 1fr); }
+    .about-grid { grid-template-columns: 1.1fr 0.9fr; }
+    .gallery-grid { grid-template-columns: repeat(4, 1fr); }
+    .video-grid { grid-template-columns: repeat(2, 1fr); }
+
+    .stat,
+    .card,
+    .ref-card,
+    .about-card {
+      padding: 1.2rem;
+    }
+
+    .stat strong {
+      display: block;
+      font-size: 2rem;
+      color: var(--text);
+      margin-bottom: 0.3rem;
+    }
+
+    .tag {
+      display: inline-block;
+      font-size: 0.8rem;
+      margin-bottom: 0.7rem;
+      color: #9ef5dd;
+      background: rgba(73,220,177,0.12);
+      border: 1px solid rgba(73,220,177,0.2);
+      border-radius: 999px;
+      padding: 0.28rem 0.6rem;
+    }
+
+    .card ul,
+    .about-card ul,
+    .impact-grid ul,
+    .actions-grid ul {
+      padding-left: 1.1rem;
+      margin: 0.7rem 0 0;
+      color: var(--muted);
+    }
+
+    .card li,
+    .about-card li,
+    .impact-grid li,
+    .actions-grid li { margin-bottom: 0.55rem; }
+
+    .target-number {
+      font-size: 0.85rem;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+      font-weight: 700;
+      text-transform: uppercase;
+      margin-bottom: 0.55rem;
+    }
+
+    .energy-card {
+      display: grid;
+      grid-template-columns: 220px 1fr;
+      overflow: hidden;
+      min-height: 100%;
+    }
+
+    .energy-card img {
+      height: 100%;
+      width: 100%;
+      object-fit: cover;
+    }
+
+    .energy-content {
+      padding: 1.2rem;
+    }
+
+    .energy-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin: 0.9rem 0;
+    }
+
+    .pill {
+      font-size: 0.78rem;
+      border-radius: 999px;
+      padding: 0.28rem 0.58rem;
+      border: 1px solid var(--line);
+      color: var(--muted);
+      background: rgba(255,255,255,0.03);
+    }
+
+    .video-card {
+      overflow: hidden;
+    }
+
+    .video-card iframe {
+      width: 100%;
+      aspect-ratio: 16/9;
+      border: 0;
+      display: block;
+    }
+
+    .video-copy { padding: 1rem 1rem 1.2rem; }
+
+    .gallery-grid figure {
+      margin: 0;
+      overflow: hidden;
+      border-radius: 24px;
+      background: var(--card);
+      border: 1px solid var(--line);
+      box-shadow: var(--shadow);
+    }
+
+    .gallery-grid img {
+      width: 100%;
+      height: 220px;
+      object-fit: cover;
+    }
+
+    .gallery-grid figcaption {
+      padding: 0.85rem 1rem 1rem;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    .quote {
+      border-left: 4px solid var(--accent);
+      padding: 1rem 1rem 1rem 1.1rem;
+      background: rgba(242,201,76,0.07);
+      border-radius: 0 18px 18px 0;
+      color: var(--text);
+      margin: 1rem 0 0;
+    }
+
+    .ref-card code {
+      display: block;
+      white-space: normal;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      color: var(--muted);
+      font-size: 0.88rem;
+      line-height: 1.65;
+    }
+
+    .footer {
+      padding: 3rem 0 4rem;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+    }
+
+    .footer small { display: block; }
+
+    @media (max-width: 1100px) {
+      .stats-grid,
+      .targets-grid,
+      .gallery-grid,
+      .impact-grid,
+      .actions-grid,
+      .references-grid { grid-template-columns: repeat(2, 1fr); }
+      .hero-grid,
+      .about-grid,
+      .video-grid,
+      .energy-grid { grid-template-columns: 1fr; }
+      .hero-card img { min-height: 320px; }
+    }
+
+    @media (max-width: 760px) {
+      .nav { align-items: flex-start; padding: 1rem 0; }
+      .nav, .section-head { flex-direction: column; }
+      .nav-links { justify-content: flex-start; }
+      .stats-grid,
+      .targets-grid,
+      .gallery-grid,
+      .impact-grid,
+      .actions-grid,
+      .references-grid,
+      .video-grid,
+      .energy-grid { grid-template-columns: 1fr; }
+      .energy-card { grid-template-columns: 1fr; }
+      .energy-card img { height: 240px; }
+      .hero { padding-top: 3.8rem; }
+      h1 { font-size: 2.2rem; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container nav">
+      <a class="brand" href="#home">
+        <div class="brand-badge">7</div>
+        <div class="brand-copy">
+          <strong>Powering Tomorrow</strong>
+          <span>UN Sustainable Development Goal 7</span>
+        </div>
+      </a>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="#goal">Goal 7</a>
+        <a href="#targets">Targets</a>
+        <a href="#energy">Energy Types</a>
+        <a href="#engineering">Engineering</a>
+        <a href="#nuclear">Nuclear</a>
+        <a href="#community">Community</a>
+        <a href="#about">About Us</a>
+        <a href="#references">References</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="container hero-grid">
+        <div>
+          <div class="eyebrow">Affordable • Reliable • Sustainable • Modern</div>
+          <h1>Clean energy is not only a climate issue. It is an engineering, economic, and community issue.</h1>
+          <p class="lead">
+            Sustainable Development Goal 7 calls on the world to ensure access to affordable, reliable,
+            sustainable, and modern energy for all. For college students, that means more than cleaner power.
+            It means healthier communities, stronger infrastructure, better career pathways, and a more resilient future.[1], [2]
+          </p>
+          <div class="actions">
+            <a class="btn btn-primary" href="#get-involved">How to get involved</a>
+            <a class="btn btn-secondary" href="#references">IEEE references</a>
+          </div>
+        </div>
+        <div class="hero-card">
+          <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Barrow_Offshore_wind_turbines.jpg" alt="Offshore wind turbines" />
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="container stats-grid">
+        <article class="stat">
+          <strong>5</strong>
+          <p>core SDG 7 targets define the energy access, renewables, efficiency, cooperation, and infrastructure agenda.[1]</p>
+        </article>
+        <article class="stat">
+          <strong>2030</strong>
+          <p>is the target year for reaching universal modern energy access and accelerating systemwide energy progress.[1]</p>
+        </article>
+        <article class="stat">
+          <strong>Engineering</strong>
+          <p>turns policy goals into real systems: generation, storage, grids, materials, safety, and operations.[2], [9]</p>
+        </article>
+        <article class="stat">
+          <strong>Students</strong>
+          <p>can enter the field through research labs, internships, campus projects, design teams, and policy work.[14], [15], [16]</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="goal">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="tag">What Goal 7 stands for</span>
+            <h2>What is UN Sustainable Development Goal 7?</h2>
+          </div>
+          <p>
+            Goal 7 is the United Nations commitment to “ensure access to affordable, reliable,
+            sustainable and modern energy for all.” The goal matters because energy underpins education,
+            healthcare, communications, economic development, and quality of life.[1], [2]
+          </p>
+        </div>
+        <div class="card">
+          <p>
+            SDG 7 is not limited to adding more electricity. It focuses on whether energy is accessible,
+            dependable, cleaner to use, and supported by the infrastructure and international partnerships needed
+            to scale solutions. In practice, that means expanding electricity access, increasing the share of renewable energy,
+            improving energy efficiency, boosting clean-energy research and investment, and upgrading infrastructure in developing regions.[1], [2]
+          </p>
+          <div class="quote">
+            For students, SDG 7 connects global challenges to everyday life: dorm electricity use, campus transit,
+            indoor air quality, utility bills, internship opportunities, and the technologies engineers are building right now.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="targets">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="tag">Official UN targets</span>
+            <h2>The five SDG 7 targets</h2>
+          </div>
+          <p>
+            These target statements are adapted from the official United Nations SDG 7 target framework.[1]
+          </p>
+        </div>
+        <div class="targets-grid">
+          <article class="card">
+            <div class="target-number">Target 7.1</div>
+            <h3>Universal modern energy access</h3>
+            <p>By 2030, ensure universal access to affordable, reliable, and modern energy services.[1]</p>
+          </article>
+          <article class="card">
+            <div class="target-number">Target 7.2</div>
+            <h3>Increase renewables</h3>
+            <p>Substantially increase the share of renewable energy in the global energy mix by 2030.[1]</p>
+          </article>
+          <article class="card">
+            <div class="target-number">Target 7.3</div>
+            <h3>Improve efficiency</h3>
+            <p>Double the global rate of improvement in energy efficiency by 2030.[1]</p>
+          </article>
+          <article class="card">
+            <div class="target-number">Target 7.a</div>
+            <h3>Expand research and investment</h3>
+            <p>Enhance international cooperation on clean-energy research, technology, and investment.[1]</p>
+          </article>
+          <article class="card">
+            <div class="target-number">Target 7.b</div>
+            <h3>Build infrastructure</h3>
+            <p>Expand and upgrade energy infrastructure and technology for developing countries.[1]</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="energy">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="tag">Clean energy available now</span>
+            <h2>Major clean-energy options in use today</h2>
+          </div>
+          <p>
+            The U.S. Department of Energy identifies wind, solar, hydropower, geothermal, bioenergy, and marine energy
+            as major renewable pathways. Nuclear energy is also widely treated as a clean electricity source because it produces carbon-free electricity during operation.[3], [8], [9]
+          </p>
+        </div>
+        <div class="energy-grid">
+          <article class="energy-card card">
+            <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Solar_PV_panels.jpg" alt="Solar photovoltaic panels" />
+            <div class="energy-content">
+              <span class="tag">Solar</span>
+              <h3>Solar energy</h3>
+              <p>Solar power is already deployed at utility, commercial, and residential scales through photovoltaic systems and concentrating solar power.[9]</p>
+              <div class="energy-meta">
+                <span class="pill">Available now</span>
+                <span class="pill">Distributed generation</span>
+                <span class="pill">Rapidly improving</span>
+              </div>
+              <ul>
+                <li><strong>Current technology:</strong> crystalline-silicon PV, thin-film PV, utility-scale solar farms, rooftop systems.[9]</li>
+                <li><strong>Research/projects:</strong> DOE is advancing perovskite and tandem solar cells to increase efficiency and support future manufacturing scale-up.[10], [11]</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="energy-card card">
+            <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Wind_turbines.jpg" alt="Wind turbines" />
+            <div class="energy-content">
+              <span class="tag">Wind</span>
+              <h3>Wind energy</h3>
+              <p>Wind power is used onshore today and is expanding offshore, where stronger and steadier winds can improve generation potential.[9]</p>
+              <div class="energy-meta">
+                <span class="pill">Available now</span>
+                <span class="pill">Onshore + offshore</span>
+                <span class="pill">Grid-scale</span>
+              </div>
+              <ul>
+                <li><strong>Current technology:</strong> land-based wind farms and fixed-bottom offshore systems.[9]</li>
+                <li><strong>Research/projects:</strong> DOE is funding floating offshore wind platforms, dynamic cables, and transmission solutions to unlock deeper-water sites.[12], [13]</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="energy-card card">
+            <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Chilime_Hydropower_Dam.JPG" alt="Hydropower dam" />
+            <div class="energy-content">
+              <span class="tag">Water power</span>
+              <h3>Hydropower and pumped storage</h3>
+              <p>Hydropower is a mature renewable source, and pumped-storage hydropower acts like a large grid battery by storing electricity as water at elevation.[15], [16]</p>
+              <div class="energy-meta">
+                <span class="pill">Available now</span>
+                <span class="pill">Reliable output</span>
+                <span class="pill">Supports grid stability</span>
+              </div>
+              <ul>
+                <li><strong>Current technology:</strong> conventional hydropower plants and pumped-storage systems.[15], [16]</li>
+                <li><strong>Research/projects:</strong> DOE continues work on next-generation hydropower, marine energy, and storage integration.[15], [17]</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="energy-card card">
+            <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Hydropower_Dam_Diagram.svg" alt="Hydropower diagram" />
+            <div class="energy-content">
+              <span class="tag">Geothermal + marine</span>
+              <h3>Geothermal and marine energy</h3>
+              <p>Geothermal uses heat from the Earth, while marine systems use waves, tides, and currents. Geothermal is commercial today; marine energy is earlier-stage but under active development.[18], [19]</p>
+              <div class="energy-meta">
+                <span class="pill">Partly mature</span>
+                <span class="pill">Emerging innovation</span>
+                <span class="pill">High future potential</span>
+              </div>
+              <ul>
+                <li><strong>Current technology:</strong> hydrothermal geothermal plants and pilot marine devices.[18], [19]</li>
+                <li><strong>Research/projects:</strong> DOE supports enhanced geothermal systems, FORGE, and marine energy materials and prototype development.[18], [20], [21]</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="energy-card card">
+            <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Solar_panels_on_a_roof.jpg" alt="Rooftop solar panels" />
+            <div class="energy-content">
+              <span class="tag">Bioenergy + hydrogen</span>
+              <h3>Bioenergy and clean hydrogen</h3>
+              <p>Bioenergy converts organic materials into fuels and power. Clean hydrogen can be produced using electrolysis powered by renewable or nuclear electricity and used in industry, transport, and storage.[22], [23], [24]</p>
+              <div class="energy-meta">
+                <span class="pill">Available now</span>
+                <span class="pill">Industrial relevance</span>
+                <span class="pill">Decarbonization tool</span>
+              </div>
+              <ul>
+                <li><strong>Current technology:</strong> biofuels, biogas pathways, electrolyzers, and fuel-cell systems.[22], [23], [24]</li>
+                <li><strong>Research/projects:</strong> DOE is scaling sustainable aviation fuels, electrolyzer supply chains, and hydrogen cost reductions.[22], [23], [25]</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="energy-card card">
+            <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Nuclear_power_plant-pressurized_water_reactor-PWR.png" alt="Nuclear power plant diagram" />
+            <div class="energy-content">
+              <span class="tag">Nuclear</span>
+              <h3>Nuclear energy</h3>
+              <p>Nuclear power is operating today as a large-scale source of carbon-free electricity and is especially important for reliability, fuel density, and continuous generation.[3], [4], [5], [6]</p>
+              <div class="energy-meta">
+                <span class="pill">Available now</span>
+                <span class="pill">Firm power</span>
+                <span class="pill">High capacity factor</span>
+              </div>
+              <ul>
+                <li><strong>Current technology:</strong> commercial reactors, fuel fabrication, nuclear operations, grid-connected baseload generation.[3], [6]</li>
+                <li><strong>Research/projects:</strong> DOE’s Advanced Reactor Demonstration Program supports advanced reactor deployment and first-of-a-kind risk reduction.[26], [27]</li>
+              </ul>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="engineering">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="tag">Engineering perspective</span>
+            <h2>The role of engineering in clean energy</h2>
+          </div>
+          <p>
+            Clean energy does not scale on ideas alone. It scales through design, testing, safety, manufacturing,
+            operations, economics, and systems integration.
+          </p>
+        </div>
+        <div class="impact-grid">
+          <article class="card">
+            <h3>Design and build</h3>
+            <p>Engineers create the hardware and infrastructure: reactors, turbines, solar modules, storage systems, transmission lines, substations, and control systems.[9], [26]</p>
+          </article>
+          <article class="card">
+            <h3>Improve efficiency and cost</h3>
+            <p>Engineering teams work on materials, manufacturing, digital controls, and system optimization to increase performance and lower lifecycle cost.[10], [11], [12], [23]</p>
+          </article>
+          <article class="card">
+            <h3>Protect safety and reliability</h3>
+            <p>Safety engineering, risk analysis, inspection, maintenance, and regulatory compliance are essential for public trust and reliable operations, especially in nuclear systems.[3], [5], [6]</p>
+          </article>
+        </div>
+        <div class="quote">
+          Engineering is where SDG 7 becomes concrete: the mission depends on people who can turn science into systems that actually work in the real world.
+        </div>
+      </div>
+    </section>
+
+    <section id="nuclear">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="tag">Why nuclear matters</span>
+            <h2>Why nuclear energy is specifically important</h2>
+          </div>
+          <p>
+            Nuclear energy stands out because it can produce large amounts of carbon-free electricity with a very energy-dense fuel source and strong reliability characteristics.[3], [4], [5], [6]
+          </p>
+        </div>
+        <div class="actions-grid">
+          <article class="card">
+            <h3>Reliable clean electricity</h3>
+            <p>DOE describes nuclear power as carbon-free electricity that protects air quality while supporting the grid even when weather conditions reduce output from variable sources.[3]</p>
+          </article>
+          <article class="card">
+            <h3>Extremely energy-dense fuel</h3>
+            <p>DOE notes that uranium fuel contains tremendous energy density, which helps reduce fuel volume and support long operating cycles.[6]</p>
+          </article>
+          <article class="card">
+            <h3>Long-term system value</h3>
+            <p>Virginia Energy highlights nuclear power as a dependable source that contributes to energy security and low-carbon generation.[4]</p>
+          </article>
+        </div>
+        <div class="about-grid" style="margin-top:1rem;">
+          <article class="about-card">
+            <h3>Advanced nuclear is an active engineering field</h3>
+            <p>
+              DOE’s Advanced Reactor Demonstration Program supports cost-shared work with industry to reduce licensing,
+              construction, and operational risk for advanced reactor technologies.[26], [27]
+            </p>
+            <ul>
+              <li>Advanced reactors can expand options for clean electricity, industrial heat, and long-term grid resilience.[26]</li>
+              <li>Nuclear engineers work on reactor systems, fuel cycles, radiation applications, safety, and power production.[5]</li>
+              <li>The BLS lists nuclear engineering as a specialized occupation with strong technical responsibilities and a median annual wage of $127,520 in May 2024.[5]</li>
+            </ul>
+          </article>
+          <article class="about-card">
+            <h3>Challenges still matter</h3>
+            <p>Supporting nuclear energy does not mean ignoring tradeoffs. DOE also highlights challenges that include high upfront capital cost, waste management, and complex project delivery.[3]</p>
+            <ul>
+              <li>That is why engineering, policy, regulation, project management, and public communication all matter.</li>
+              <li>For students, nuclear is a strong example of how sustainability problems require both technical depth and societal trust.</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="community">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="tag">Student-centered impact</span>
+            <h2>How clean energy affects communities and college students</h2>
+          </div>
+          <p>
+            Clean energy influences public health, cost stability, resilience, and opportunity. That makes it directly relevant to student life, not just national policy.[2], [3], [28], [29]
+          </p>
+        </div>
+        <div class="impact-grid">
+          <article class="card">
+            <h3>Cleaner air and health</h3>
+            <p>EPA links cleaner energy systems and pollution reduction to better air quality, lower health risks, and improved public health outcomes.[28], [29]</p>
+          </article>
+          <article class="card">
+            <h3>Campus resilience</h3>
+            <p>Reliable power affects lighting, internet access, lab work, housing, food systems, and emergency response. Energy infrastructure failures hit students fast.</p>
+          </article>
+          <article class="card">
+            <h3>Career pipelines</h3>
+            <p>DOE and national laboratories offer internships, fellowships, and student pathways in energy, engineering, research, policy, and operations.[14], [15], [16]</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="get-involved">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="tag">Action steps</span>
+            <h2>How college students can get involved</h2>
+          </div>
+          <p>
+            You do not need to wait until graduation to contribute. Students can enter clean energy through technical,
+            community, and policy pathways.
+          </p>
+        </div>
+        <div class="actions-grid">
+          <article class="card">
+            <h3>Join research and internships</h3>
+            <ul>
+              <li>Apply to DOE internships, fellowships, and recent graduate programs.[14], [15]</li>
+              <li>Explore national laboratory internships such as NREL and SULI opportunities.[16], [30]</li>
+              <li>Look for faculty labs in energy systems, materials, grid modeling, nuclear, or sustainability.</li>
+            </ul>
+          </article>
+          <article class="card">
+            <h3>Lead on campus</h3>
+            <ul>
+              <li>Support student chapters tied to ASME, IEEE, SWE, NSBE, ANS, ASCE, or sustainability councils.</li>
+              <li>Push for energy audits, solar projects, smarter building controls, and better transit options.</li>
+              <li>Turn course projects into real campus proposals.</li>
+            </ul>
+          </article>
+          <article class="card">
+            <h3>Build public understanding</h3>
+            <ul>
+              <li>Use credible sources when discussing renewables, nuclear, storage, and emissions.</li>
+              <li>Translate technical ideas for nontechnical audiences.</li>
+              <li>Vote, advocate, and participate in local energy planning discussions.</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="tag">Pictures and videos</span>
+            <h2>Visual learning</h2>
+          </div>
+          <p>
+            Visuals can make energy systems easier to understand. The gallery below uses public Wikimedia Commons images,
+            and the videos provide short explainers on nuclear energy and solar power.
+          </p>
+        </div>
+        <div class="gallery-grid">
+          <figure>
+            <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Solar_panels-4.jpg" alt="Solar panel array" />
+            <figcaption>Solar power systems convert sunlight into electricity.</figcaption>
+          </figure>
+          <figure>
+            <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Wind_turbines.jpg" alt="Wind turbines in a field" />
+            <figcaption>Wind turbines convert kinetic energy from moving air into electrical power.</figcaption>
+          </figure>
+          <figure>
+            <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Chilime_Hydropower_Dam.JPG" alt="Hydropower dam" />
+            <figcaption>Hydropower uses flowing water to spin turbines and generate electricity.</figcaption>
+          </figure>
+          <figure>
+            <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Nuclear_power_plant.svg" alt="Illustration of a nuclear power plant" />
+            <figcaption>Nuclear plants use controlled fission to generate heat, steam, and electricity.</figcaption>
+          </figure>
+        </div>
+        <div class="video-grid" style="margin-top:1rem;">
+          <article class="video-card">
+            <iframe src="https://www.youtube.com/embed/jpDRfaWYk3I" title="ENGIE Belgium nuclear energy video" allowfullscreen></iframe>
+            <div class="video-copy">
+              <h3>ENGIE Belgium: nuclear energy explainer</h3>
+              <p>A short introduction to how nuclear power works and why it remains part of clean-energy discussions.[7]</p>
+            </div>
+          </article>
+          <article class="video-card">
+            <iframe src="https://www.youtube.com/embed/0elhIcPVtKE" title="DOE Energy 101 Solar PV" allowfullscreen></iframe>
+            <div class="video-copy">
+              <h3>DOE Energy 101: Solar PV</h3>
+              <p>A short U.S. Department of Energy explainer on how photovoltaic systems produce electricity.[31]</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="about">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="tag">About us</span>
+            <h2>About our team</h2>
+          </div>
+          <p>
+            This section is adapted from the team document provided for the project.
+          </p>
+        </div>
+        <div class="about-grid">
+          <article class="about-card">
+            <p>
+              We are a team of engineering students from the University of South Florida creating a student-focused website on
+              Affordable and Clean Energy, with a special emphasis on nuclear energy as a reliable source of clean power.
+              Our goal is to make clean energy understandable, relevant, and visually engaging for student audiences.
+            </p>
+            <p>
+              We recognize that the climate crisis, pollution, and biodiversity loss are closely tied to overreliance on nonrenewable energy.
+              Because of that, students should understand not only how clean energy helps the environment, but also how it affects the economy,
+              infrastructure, and quality of life.
+            </p>
+          </article>
+          <article class="about-card">
+            <p>
+              Our team is committed to presenting accurate information through clear communication and strong visual design.
+              We want this website to be a starting point for students who are trying to understand clean energy and decide how they can get involved.
+            </p>
+            <ul>
+              <li>Student-friendly explanations</li>
+              <li>Technical and creative teamwork</li>
+              <li>Strong emphasis on accessibility and reliability</li>
+              <li>Motivation for action through advocacy, awareness, and everyday choices</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="references">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="tag">IEEE style</span>
+            <h2>Reference list</h2>
+          </div>
+          <p>
+            These references support the facts summarized throughout the site. Format is adapted to IEEE web citation style.
+          </p>
+        </div>
+        <div class="references-grid">
+          <article class="ref-card"><code>[1] United Nations, “SDG 7 Targets and Indicators,” United Nations. [Online]. Available: https://www.un.org/en/energy/page/sdg7-targets-indicators. [Accessed: Apr. 16, 2026].</code></article>
+          <article class="ref-card"><code>[2] United Nations, “Goal 7: Affordable and Clean Energy,” United Nations Sustainable Development. [Online]. Available: https://www.un.org/sustainabledevelopment/energy/. [Accessed: Apr. 16, 2026].</code></article>
+          <article class="ref-card"><code>[3] U.S. Department of Energy, “Advantages and Challenges of Nuclear Energy,” Office of Nuclear Energy. [Online]. Available: https://www.energy.gov/ne/articles/advantages-and-challenges-nuclear-energy. [Accessed: Apr. 16, 2026].</code></article>
+          <article class="ref-card"><code>[4] Virginia Energy, “Nuclear,” Virginia Energy. [Online]. Available: https://energy.virginia.gov/renewable-energy/Nuclear.shtml. [Accessed: Apr. 16, 2026].</code></article>
+          <article class="ref-card"><code>[5] U.S. Bureau of Labor Statistics, “Nuclear Engineers,” Occupational Outlook Handbook. [Online]. Available: https://www.bls.gov/ooh/architecture-and-engineering/nuclear-engineers.htm. [Accessed: Apr. 16, 2026].</code></article>
+          <article class="ref-card"><code>[6] U.S. Department of Energy, “Nuclear Fuel Facts: Uranium,” Office of Nuclear Energy. [Online]. Available: https://www.energy.gov/ne/nuclear-fuel-facts-uranium. [Accessed: Apr. 16, 2026].</code></article>
+          <article class="ref-card"><code>[7] ENGIE Belgium, “How does nuclear energy work?,” YouTube, Jul. 9, 2021. [Online]. Available: https://www.youtube.com/watch?v=jpDRfaWYk3I. [Accessed: Apr. 16, 2026].</code></article>
+          <article class="ref-card"><code>[8] U.S. Department of Energy, “Office of Nuclear Energy,” U.S. Department of Energy. [Online]. Available: https://www.energy.gov/ne/office-nuclear-energy. [Accessed: Apr. 16, 2026].</code></article>
+          <article class="ref-card"><code>[9] U.S. Department of Energy, “Renewable Energy Pillar,” U.S. Department of Energy. [Online]. Available: https://www.energy.gov/cmei/renewable-energy-pillar. [Accessed: Apr. 16, 2026].</code></article>
+          <article class="ref-card"><code>[10] U.S. Department of Energy, “Perovskite Solar Cells,” U.S. Department of Energy. [Online]. Available: https://www.energy.gov/cmei/systems/perovskite-solar-cells. [Accessed: Apr. 16, 2026].</code></article>
+          <article class="ref-card"><code>[11] U.S. Department of Energy, “Advancing U.S. Thin-Film Solar Photovoltaics Funding Program,” U.S. Department of Energy. [Online]. Available: https://www.energy.gov/cmei/systems/advancing-us-thin-film-solar-photovoltaics-funding-program. [Accessed: Apr. 16, 2026].</code></article>
+          <article class="ref-card"><code>[12] U.S. Department of Energy, “Offshore Wind Research and Development,” U.S. Department of Energy. [Online]. Available: https://www.energy.gov/cmei/systems/offshore-wind-research-and-development. [Accessed: Apr. 16, 2026].</code></article>
+          <article class="ref-card"><code>[13] U.S. Department of Energy, “Floating Offshore Wind Shot: Progress and Priorities,” U.S. Department of Energy. [Online]. Available: https://www.energy.gov/cmei/floating-offshore-wind-shot-progress-and-priorities. [Accessed: Apr. 16, 2026].</code></article>
+          <article class="ref-card"><code>[14] U.S. Department of Energy, “Students & Recent Graduates,” U.S. Department of Energy Careers. [Online]. Available: https://www.energy.gov/careers/students-recent-graduates. [Accessed: Apr. 16, 2026].</code></article>
+          <article class="ref-card"><code>[15] U.S. Department of Energy, “Hydropower Program,” U.S. Department of Energy. [Online]. Available: https://www.energy.gov/cmei/water/hydropower-program. [Accessed: Apr. 16, 2026].</code></article>
+          <article class="ref-card"><code>[16] U.S. Department of Energy, “National Renewable Energy Laboratory Undergraduate and Graduate Internships,” U.S. Department of Energy. [Online]. Available: https://www.energy.gov/national-renewable-energy-laboratory-undergraduate-and-graduate-internships. [Accessed: Apr. 16, 2026].</code></article>
+          <article class="ref-card"><code>[17] U.S. Department of Energy, “How Pumped Storage Hydropower Works,” U.S. Department of Energy. [Online]. Available: https://www.energy.gov/cmei/water/how-pumped-storage-hydropower-works. [Accessed: Apr. 16, 2026].</code></article>
+          <article class="ref-card"><code>[18] U.S. Department of Energy, “Enhanced Geothermal Systems,” U.S. Department of Energy. [Online]. Available: https://www.energy.gov/hgeo/geothermal/enhanced-geothermal-systems. [Accessed: Apr. 16, 2026].</code></article>
+          <article class="ref-card"><code>[19] U.S. Department of Energy, “Marine Energy Program,” U.S. Department of Energy. [Online]. Available: https://www.energy.gov/cmei/water/marine-energy-program. [Accessed: Apr. 16, 2026].</code></article>
+          <article class="ref-card"><code>[20] U.S. Department of Energy, “Office of Geothermal,” U.S. Department of Energy. [Online]. Available: https://www.energy.gov/hgeo/office-geothermal. [Accessed: Apr. 16, 2026].</code></article>
+          <article class="ref-card"><code>[21] U.S. Department of Energy, “Materials and Manufacturing for Marine Energy Technologies,” U.S. Department of Energy. [Online]. Available: https://www.energy.gov/cmei/water/materials-and-manufacturing-marine-energy-technologies. [Accessed: Apr. 16, 2026].</code></article>
+          <article class="ref-card"><code>[22] U.S. Department of Energy, “Sustainable Aviation Fuels,” U.S. Department of Energy. [Online]. Available: https://www.energy.gov/cmei/fuels/sustainable-aviation-fuels. [Accessed: Apr. 16, 2026].</code></article>
+          <article class="ref-card"><code>[23] U.S. Department of Energy, “Hydrogen Production: Electrolysis,” U.S. Department of Energy. [Online]. Available: https://www.energy.gov/cmei/fuels/hydrogen-production-electrolysis. [Accessed: Apr. 16, 2026].</code></article>
+          <article class="ref-card"><code>[24] U.S. Department of Energy, “Hydrogen Program,” U.S. Department of Energy. [Online]. Available: https://www.hydrogen.energy.gov/. [Accessed: Apr. 16, 2026].</code></article>
+          <article class="ref-card"><code>[25] U.S. Department of Energy, “Hydrogen and Fuel Cell Technologies Office Multi-Year Program Plan,” U.S. Department of Energy. [Online]. Available: https://www.energy.gov/cmei/fuels/hydrogen-and-fuel-cell-technologies-office-multi-year-program-plan. [Accessed: Apr. 16, 2026].</code></article>
+          <article class="ref-card"><code>[26] U.S. Department of Energy, “Advanced Reactor Demonstration Program,” Office of Nuclear Energy. [Online]. Available: https://www.energy.gov/ne/advanced-reactor-demonstration-program. [Accessed: Apr. 16, 2026].</code></article>
+          <article class="ref-card"><code>[27] U.S. Department of Energy, “Advanced Reactor Demonstration Projects,” Office of Nuclear Energy. [Online]. Available: https://www.energy.gov/ne/advanced-reactor-demonstration-projects. [Accessed: Apr. 16, 2026].</code></article>
+          <article class="ref-card"><code>[28] U.S. Environmental Protection Agency, “Clean Energy Programs,” U.S. EPA. [Online]. Available: https://www.epa.gov/energy/clean-energy-programs. [Accessed: Apr. 16, 2026].</code></article>
+          <article class="ref-card"><code>[29] U.S. Environmental Protection Agency, “Progress Cleaning the Air and Improving People’s Health,” U.S. EPA. [Online]. Available: https://www.epa.gov/clean-air-act-overview/progress-cleaning-air-and-improving-peoples-health. [Accessed: Apr. 16, 2026].</code></article>
+          <article class="ref-card"><code>[30] U.S. Department of Energy Office of Science, “Science Undergraduate Laboratory Internships (SULI),” U.S. DOE Office of Science. [Online]. Available: https://science.osti.gov/wdts/suli. [Accessed: Apr. 16, 2026].</code></article>
+          <article class="ref-card"><code>[31] U.S. Department of Energy, “Energy 101: Solar PV,” YouTube. [Online]. Available: https://www.youtube.com/watch?v=0elhIcPVtKE. [Accessed: Apr. 16, 2026].</code></article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <small>Built as a student-facing educational website on UN SDG 7: Affordable and Clean Energy.</small>
+      <small>For GitHub Pages, save this file as <strong>index.html</strong> in your repository root.</small>
+    </div>
+  </footer>
+</body>
+</html>
